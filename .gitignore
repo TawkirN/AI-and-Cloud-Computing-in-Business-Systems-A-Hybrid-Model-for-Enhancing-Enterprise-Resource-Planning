@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+*.swo
+*.tmp
+*.log
+*:Zone.Identifier
+.codex
+prompt.md

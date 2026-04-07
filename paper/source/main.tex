@@ -1,0 +1,382 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage[backref=true, colorlinks=true, linkcolor=blue,
+            urlcolor=blue, citecolor=blue, filecolor=blue]{hyperref}
+
+% ---------- First-page header & footer ----------
+\usepackage{fancyhdr}
+\fancypagestyle{firstpage}{
+    \fancyhf{}% clear header/footer
+    \fancyhead[R]{\footnotesize IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS 2025)\\ 23-24 October 2025, Kushtia, Bangladesh}
+    \fancyfoot[L]{\footnotesize 979-8-3315-5525-2/25/\$31.00~\textcopyright~2025 IEEE}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+% -------------------------------------------------
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning}
+\author{
+\centering
+{Md Anisur Rahman Chowdhury\textsuperscript{1}, Khandakar Rabbi Ahmed\textsuperscript{2}\textsuperscript{*}, Kefei Wang\textsuperscript{3}}, \\
+{Sabrina Mohona\textsuperscript{4}, Shahriar Alam Robin\textsuperscript{5}, SHAH TAWKIR NESAR\textsuperscript{6}} \\
+\vspace{6pt} % added extra space before affiliation
+\textit{Dept. of Computer and Information Science, Gannon University, 109 University Square, Erie, PA, USA\textsuperscript{1}} \\
+\textit{Miyan Research Institute, International University of Business Agriculture and Technology, Dhaka, Bangladesh\textsuperscript{2}} \\
+\textit{Dept. of Computer \& Information Science, Gannon University, 109 University Square Erie, PA, USA\textsuperscript{3}} \\
+\textit{MBA in Business Analytics, Gannon University, 109 University Square, Erie, PA 16541\textsuperscript{4}} \\
+\textit{Dept. of Industrial and System Engineering, Lamar University, Texas, USA\textsuperscript{5}} \\
+\textit{Dept. of Computer and Information Science, Gannon University, 109 University Square Erie, PA, USA\textsuperscript{6}} \\
+\vspace{10pt} % added extra space before emails
+\textit{\small engr.aanis@gmail.com, khandakarrabbiahmed@gmail.com, wang039@gannon.edu, sabrinanaz.mohona@gmail.com, shahriaralamrobin@gmail.com, ktawkir@gmail.com}
+}
+
+\maketitle
+\thispagestyle{empty} % activate header & footer ONLY for page 1
+
+\begin{abstract}
+Cloud computing and artificial intelligence (AI) are combining to create more intelligent, scalable, and adaptable platforms than traditional ERP systems. Despite managing essential corporate operations, traditional ERP systems frequently lack flexibility and real-time information. Cloud computing addresses scalability and infrastructure efficiency, while AI enables predictive insights and automation. Together, they form a robust foundation for modern enterprise systems. To enhance system efficiency, resource optimization, and intelligent decision-making in cloud-based ERP systems, this study presents a hybrid BiLSTM-Attention model for evaluating ERP module relationships. In this work, a deep learning framework based on BiLSTM-Attention is presented for determining module relationships in ERP systems. The model incorporates both sequence dynamics and contextual relevance across ERP modules, aiming to enhance modular analysis and decision support, particularly in cloud-hosted environments. The proposed framework outperformed conventional classifiers when tested on a structured ERP dataset, achieving 91.2\% accuracy, 89.5\% precision, 90.8\% recall, and a robust F1-score of 90.1\%. The BiLSTM-Attention model demonstrated notable improvements in generalization and predictive power compared to baseline models, such as Random Forest at 85.3\% and Logistic Regression at 82.7\%. With the highest attention score (0.17) and the most influential component, Module\_5 was identified by the integrated attention mechanism as being crucial to inter-module interactions. These results validate the usefulness of the approach for risk management, intelligent load balancing, and modular optimization in ERP cloud services.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Artificial Intelligence (AI), Cloud Computing, Enterprise Resource Planning (ERP), BiLSTM-Attention Model, Module Dependency Analysis, Hybrid Model, Deep Learning, Resource Optimization, Intelligent ERP Systems, Cloud-Native Architecture.
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+The Enterprise Resource Planning (ERP) system is a central system in contemporary businesses, facilitating the integration of core business processes across various functional units. These systems enable data consistency, operational effectiveness, and strategic decision-making processes \cite{mandava2024streamlining}; therefore, they will be invaluable to any organization seeking to maintain a competitive edge. However, traditional ERP systems have their share of shortcomings, including a lack of dynamism, scalability issues, and insufficient intelligence to adapt to changing business environments \cite{alzahmi2025towards}. Moreover, the high degree of interconnections between ERP modules and the data tables on which they rely introduces complexity to process optimization, anomaly detection, and prediction \cite{jawad2024machine}.\\
+The recent developments in Artificial Intelligence (AI), specifically deep learning (DL) models, which can process sequential and contextual data, combined with the vastness and elasticity of cloud computing, offer a unique opportunity to transform ERP designs. AI methods can be combined with cloud-native approaches to deploying systems, which can make intelligent ERP systems capable not only of automating the execution of routine, repetitive tasks but also of predicting what to do with resources at scale \cite{abazi2024half}. This merging focuses on some of the most significant challenges of contemporary ERP systems, including the opportunity to build analysis in real-time, real-time resource management, and adaptive workflow \cite{nyathani2024synergizing}.\\
+Our proposed solution to this problem in this work is a hybrid AI and cloud computing framework that would be developed to improve the features of ERP systems. We employ a bidirectional Long Short-Term Memory (BiLSTM) network with an integrated attention mechanism to effectively model sequential dependencies. BiLSTM considers both the history and the future of the contextual information, and the attention layer helps select the most relevant modules that impact the target prediction, thereby improving both interpretability and performance. The model can be utilized as AI in a cloud infrastructure, where training and inference will be scalable with the privileged use of distributed compute resources (distributed systems) and will support real-time decision-making during enterprise operations.
+Our main contributions are the following:
+\begin{itemize}
+    \item We proposed a DL architecture based on BiLSTM with attention to understand the relationship between modules of ERP, so that the complex sequential dependence between the modules can be better learn.
+    \item We demonstrated how the AI model has been integrated into a cloud computing framework, enabling the effective management of large datasets of ERP data and the application of real-time analytics.
+    \item We illustrated the use of cloud computing infrastructure to process high-volume ERP data and expedite the training and deployment of models.
+\end{itemize}
+The structure of the rest of the paper will be as follows. \autoref{sec2} discusses related work, as it is about combining AI and cloud computing in ERP systems. The proposed model architecture, which consists of a BiLSTM and an attention mechanism, is presented in \autoref{sec3}, along with a description of the dataset and the preprocessing steps. In \autoref{sec4}, the experimental findings and analysis are presented, where the model is evaluated in terms of its ability to predict ERP module dependencies. Finally, \autoref{sec5} summarizes the study and suggests potential areas for future research.
+
+
+\section{Literature Review}\label{sec2}
+ The technical challenges and valuable usefulness of incorporating technologies in various organizational contexts have been highlighted in several studies. \\
+Zhang et al. \cite{zhang2024deep} used deep reinforcement learning (DRL), convolutional neural networks (CNNs), and recurrent neural networks (RNNs) to create a cloud-based ERP architecture. With RNN achieving 95\% accuracy in predicting demand, CNN attaining 98\% accuracy, and the model significantly improving resource allocation, image identification, and demand forecasting.  Following the implementation of the integrated ERP system, order processing time was reduced by 42.86\%, inventory turnover improved by 25\%, operational expenses decreased by 8\%, and employee satisfaction increased by 15\%. \\
+Banerjee et al. \cite{banerjee2024intelligent} focused on predictive AI models for cloud scalability and real-time resource scheduling. They demonstrated how AI can enhance auto-scaling and predictive maintenance in distributed ERP deployments, though the challenge of anomaly detection in real-time remained unresolved in highly variable systems. Integrating modular AI services into enterprise information systems (EIS), Zdravković et al. \cite{zdravkovic2022ai} suggested cloud architectures, agent-based systems, and the IIoT.  ERP design and integration are made more versatile by this modularity; however, it also introduces new levels of complexity, particularly in terms of interoperability. \\
+Talati et al. \cite{talati2025scalable} investigated hybrid cloud architectures that enable scalable AI workloads, with a focus on federated multi-cloud systems to enhance performance. The data sovereignty method has revealed workable solutions for sectors such as healthcare and finance, which require a high level of data security and compliance. 
+To fortify cloud infrastructure through a multi-layered defence approach, Wang et al. \cite{wang2025research} presented a dynamic security protection system.  The system was assessed in a real-world business environment by integrating deep learning algorithms.  The findings demonstrated an outstanding system availability of 99.999\%, a rapid average reaction time of 18 milliseconds, and a high detection accuracy of 97.3\%.\\
+In a separate contribution, Kashyap et al. \cite{kashyap2025machine} employed a multi-model framework with sliding window methods to investigate the impact of temporal data segmentation on the efficiency of predictive models.  The model's accuracy and runtime efficiency in the first experiment, which utilized the entire dataset, were inadequate. Tests showed significant performance improvements, with an MAE decrease of about 50.01\% compared to standard baseline methods and 31.75\% compared to the fixed-window technique.
+
+\section{Methodology}\label{sec3}
+In this study, a hybrid DL strategy is developed to interpret the ERP systems better by discovering latent inter-module dependencies to exploit schema-level information. The overall methodology comprises multiple consecutive levels, including data preprocessing, feature transformation, model building, training, and testing.  \autoref{methodology} outlines the methodological workflow, detailing how raw acquisition of ERP schema data progresses through to cloud-aware deployment planning of the model.
+
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/methodology.pdf}
+    \caption{Overall workflow of the proposed solution for ERP module dependency learning and cloud-aware integration}
+    \label{methodology}
+\end{figure}
+
+\subsection{Dataset Description}
+The experiment utilizes the Kaggle ERP Module-Table Dependency Dataset \cite{ERPSyste13:online}, which comprises metadata detailing ERP system modules, associated database tables, and the relationships between these modules, as well as complexity indicators. Each ERP module $i$ is represented by a feature vector $\mathbf{x}_i$ comprising both categorical and numerical attributes, including ERP module codes, table counts, dependency counts, and the primary complexity score. The target variable $y_i$ denotes module-level properties such as anticipated load or classification tags relevant for system optimization.
+
+\subsection{Data Preprocessing}
+Preprocessing of the raw data entails the following steps:
+
+\begin{itemize}
+    \item \textbf{Handling Missing Values:} Missing or null values are estimated based on the median or deleted in cases where they cannot be restored.
+    \item \textbf{Categorical Encoding:} Non-numerical features like the names of modules and categories are represented using one-hot encoding or embedding layers, to translate them to a numerical feature acceptable by a model to be used as input:
+
+    \begin{equation}
+    x_{i,\text{cat}} \rightarrow e_i \in \mathbb{R}^m
+    \end{equation}
+
+    where, $m$ is the embedding dimension.
+
+    \item \textbf{Normalization:} Numerical characteristics are normalized to a zero mean and a unit variance:
+
+    \begin{equation}
+    \tilde{x}_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
+    \end{equation}
+
+  The mean and standard deviation of feature $j$ are denoted by $\mu_j$ and $\sigma_j$, respectively.
+  
+    \item \textbf{Sequence Construction:} The data is converted into sequences of module dependency sequences or logical sequencing of operations. The samples of every training sample are sequences:
+
+    \begin{equation}
+    \mathbf{X} = [\mathbf{x}_1, \mathbf{x}_2, \ldots, \mathbf{x}_T]
+    \end{equation}
+
+    where $T$ is the length of a sequence of the linked ERP modules.
+
+
+\subsection{Proposed Model Architecture}
+To address the dependencies within the sequence of ERP modules, the proposed model architecture utilizes a combination of the BiLSTM network and the Attention mechanism, as shown in \autoref{ba}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/BA.pdf}
+    \caption{Framework of the proposed BiLSTM-Attention-based model for ERP module dependency prediction}
+    \label{ba}
+\end{figure}
+
+\subsubsection{BiLSTM}
+At every time step $t$, the forward LSTM produces the hidden state $\overrightarrow{h}_t$ and the backward LSTM produces $\overleftarrow{h}_t$, and these are concatenated as:
+
+\begin{equation}
+h_t = [\overrightarrow{h}_t ; \overleftarrow{h}_t] \in \mathbb{R}^{2H}
+\end{equation}
+where $H$ is the number of units in an individual LSTM.\\
+Every LSTM unit is characterized by the following formulae with $\sigma$ being the sigmoidal, $\odot$ a symbol for the element-wise multiplication:
+\begin{align}
+q_t &= \sigma(W_q x_t + U_q h_{t-1} + b_q), \\
+i_l &= \sigma(W_i x_l + U_i h_{l-1} + b_i), \\
+\tilde{c}_l &= \tanh(W_c x_l + U_c h_{l-1} + b_c), \\
+c_l &= q_l \odot c_{l-1} + i_l \odot \tilde{c}_l, \\
+o_t &= \sigma(W_o x_l + U_o h_{l-1} + b_o), \\
+h_t &= o_l \odot \tanh(c_l).
+\end{align}
+In this case, $W$, $U$, and $b$ are learnable weight matrices and vectors of bias.
+
+\subsubsection{Attention Mechanism}
+To increase interpretability and target the most significant modules in the sequence, an attention layer is added to the model. It calculates the context vector \( \mathbf{c} \) as a weighted combination of BiLSTM hidden states:
+
+\begin{equation}
+\mathbf{c} = \sum_{l=1}^{L} \alpha_t \mathbf{h}_l
+\end{equation}
+
+where weights of attention $\alpha_t$ are calculated as:
+
+\begin{align}
+e_t &= \mathbf{v}^\top \tanh(\mathbf{W}_a \mathbf{h}_l + \mathbf{b}_a) \\
+\alpha_t &= \frac{\exp(e_l)}{\sum_{k=1}^{L} \exp(e_k)}
+\end{align}
+
+where $\mathbf{W}_a$, $\mathbf{b}_a$, and $\mathbf{v}$ are parameters learned during training.
+
+A fully connected layer receives the context vector $\mathbf{c}$ and uses it to produce predictions $\hat{y}$:
+
+\begin{equation}
+\hat{y} = \text{softmax}(\mathbf{W}_o \mathbf{c} + \mathbf{b}_o)
+\end{equation}
+ \autoref{tab:model-hyperparameters} displays the hyperparameters of the proposed model.
+
+
+\begin{table}[!htb]
+\caption{Hyperparameter configurations for the proposed model}
+\centering
+\resizebox{0.85\linewidth}{!}{%
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Embedding Dimension ($d$) & 128 \\
+LSTM Hidden Size ($h$) & 128 \\
+Attention Vector Size & 64 \\
+Dropout Rate & 0.3 \\
+Learning Rate & 0.001 \\
+Optimizer & Adam \\
+Epochs & 50 \\
+Batch Size & 32 \\
+Loss Function & Categorical Crossentropy \\
+\hline
+\end{tabular}%
+}
+\label{tab:model-hyperparameters}
+\end{table}
+
+\subsection{Integration in Cloud ERP Context}
+The suggested BiLSTM+Attention model provides layer-wise, scalable intelligence for use in cloud-native ERP architecture deployments. Although this study does not involve a physical deployment, we have developed a formal integration pathway based on the architecture and dynamics of current SaaS-based ERP systems.
+
+\subsubsection{Dynamic Resource Allocation} Let the compute weight of module Mi be defined as:
+
+\begin{equation}
+R_i = \alpha_i \cdot C_i
+\end{equation}
+
+where \( C_i \) is the baseline compute demand (e.g., CPU, memory) of module \( M_i \), and \( R_i \) is the scaled resource allocation factor. 
+
+\subsubsection{Risk Assessment and Fault Tolerance}
+Let the dependency centrality of module $M_k$ be:
+
+\begin{align}
+D_k = \sum_{i=1}^{T} I(M_k \in T_i) \cdot \alpha_{ik}
+\end{align}
+
+where $I$ is an indicator variable and $\alpha_{im}$ is the attention score of module $M_k$ in the sequence of $T_i$. A large value of $D_k$ indicates a fault-prone central dependency, which could only be mitigated through failover strategies.
+
+\subsubsection{Microservice Deployment Model}
+The inference engine that the model implements can be performed as a stateless API:
+
+\begin{equation}
+f_{\theta}: \mathcal{T} \mapsto c \mapsto \hat{y}
+\end{equation}
+
+and is operated within a containerized service $\mu\text{AI}$, interfacing with other ERP services through REST or gRPC.
+
+\begin{equation}
+\mu_{\text{AI}} \leftrightarrow \{ \mu_{M_1}, \mu_{M_2}, \ldots, \mu_{M_N} \}
+\end{equation}
+
+Therefore, although the complete cloud deployment is not performed in the current work, the formal integration of AI-as-a-Service in ERP ecosystems should express the requirements of interpretability, scalability, and modularity.
+  
+\end{itemize}
+
+\section{Result and Discussion}\label{sec4}
+The experimental results of the proposed model, applied to the ERP module dependence dataset, are presented in this section.  Accuracy, precision, recall, and F1-score are standard metrics used to assess categorization performance.  
+\subsection{Experimental Setup}
+To evaluate the performance of the suggested BiLSTM-Attention framework on the ERP module dependency dataset, a structured experimental environment was configured. The model was trained and tested using Google Colaboratory, which provided access to an NVIDIA Tesla T4 GPU equipped with 12 GB of VRAM—suitable for handling computationally intensive DL tasks. Python 3.10 served as the foundation for the development environment, and TensorFlow 2.13 was used for both model building and training. Pandas and Scikit-learn were employed, while Matplotlib was used to generate visual insights into the model's behavior during training.
+ %Through recurrent experimentation, training settings were adjusted.  Accuracy, precision, recall, and F1-score are standard classification metrics used to quantify performance and fully assess the model's efficacy. 
+
+\subsection{Performance Evaluation}
+
+The performance comparison between the proposed BiLSTM-Attention architecture and several baseline models is presented in \autoref{tab:baseline_performance_fixed_acc}.  With an accuracy of 85.3\% among conventional models, Random Forest was supported by notable precision and recall.  However, the apparent discrepancy between its recall of 83.1\% and accuracy of 87.5\% suggests that it has a propensity to overfit, capturing dominant patterns while overlooking less significant but less frequent ones.
+
+\begin{table}[!htb]
+\centering
+\caption{Baseline Model Performance on ERP Module Dependency Dataset}
+\label{tab:baseline_performance_fixed_acc}
+{\huge % Change to \Large or \normalsize as needed
+\resizebox{0.48\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-score (\%)} & \textbf{Accuracy (\%)} \\ \hline
+Logistic Regression & 84.0 & 79.5 & 81.7 & 82.7 \\ \hline
+Random Forest & 87.5 & 83.0 & 85.2 & 85.3 \\ \hline
+Support Vector Machine & 80.2 & 77.0 & 78.6 & 79.4 \\ \hline
+Gated Recurrent Unit & 85.0 & 86.5 & 85.7 & 83.2 \\ \hline
+\begin{tabular}[c]{@{}c@{}}BiLSTM-Attention\\ (Proposed)\end{tabular} & 89.5 & 90.8 & 90.1 & 91.2 \\ \hline
+\end{tabular}%
+}
+}
+\end{table}
+
+Logistic Regression, with an accuracy of 82.7\%, revealed a high precision of 84.0\% but a lower recall of 79.5\%, suggesting potential underfitting. Although it cannot identify more intricate or obscure links in the data, the model generally produces reliable predictions.  The Support Vector Machine further demonstrated its limitations in managing sequential dependencies, performing the worst overall with the lowest F1 Score and an accuracy of 79.4\%. The Gated Recurrent Unit (GRU), a sequence-based model, achieved an F1 score of 85.7\% and demonstrated an improved balance between recall (86.5\%) and precision (85.0\%).  It outperformed non-sequential models, although its 83.2\% accuracy rate still indicates prediction inconsistency, most likely due to overfitting in certain situations. 
+
+The suggested BiLSTM-Attention model performed noticeably better than any other model on all metrics.  Its bidirectional structure could capture dependencies from both sides, and the attention mechanism enhanced the model's ability to concentrate on crucial module interactions.  With an F1-score of 90.1\% and an accuracy of 91.2\%, it proved more successful for this task by demonstrating a more thorough understanding of the relationships between the ERP modules.  In terms of accuracy and consistency across assessment parameters, this combination surpasses all baseline models, yielding a more comprehensive understanding of the complex interactions among ERP modules. 
+
+\subsection{Training Curve Analysis}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/Picture1.png}
+    \caption{ Training and validation accuracy curve of the proposed model}
+    \label{acc}
+\end{figure}
+
+The accuracy curve, shown in \autoref{acc}, illustrates how the model's performance steadily improved during training.  Accuracy for both training and validation increases progressively with each epoch, starting from relatively moderate values.  Training accuracy reaches approximately 96\%, and validation accuracy is close to 91\% by the end of the 50th epoch.  The model is learning from the data efficiently while retaining the capacity to generalize to new samples, as indicated by the very little difference between the two curves.  
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/Picture2.png}
+    \caption{Training and validation loss curve of the suggested model}
+    \label{loss}
+\end{figure}
+
+The loss values gradually decreased throughout the training period, as seen in  \autoref{loss}.  While the validation loss decreases from around 0.9 to 0.35, the training loss decreases from approximately 0.8 at the beginning to less than 0.2.  A balanced learning tendency is seen in the curves' identical downward slopes, which are devoid of abrupt spikes or divergence.  Crucially, the validation loss closely resembles the training loss, indicating that the model remains well away from overfitting and retains predictive fidelity throughout the training process. 
+
+\subsection{Cloud Interpretability and ERP Impact}
+The significance of each ERP module in the dependence prediction procedure is demonstrated by the attention scores shown in \autoref{tab:attention_scores}. Although the model has not been deployed in a live environment, the experimental results reflect realistic scenarios where such predictions could offer practical benefits, as presented in \autoref{score}. For instance, the model's outputs could be leveraged to optimize ERP load distribution in cloud-based deployments, recommend structural adjustments based on module-level attention insights, and support dynamic resource allocation strategies within microservice-oriented ERP architectures.
+
+\begin{table}[h]
+\centering
+\caption{Attention Weights and Interpretation of ERP Modules}
+\begin{tabular}{|l|c|p{5cm}|}
+\hline
+\textbf{\makecell{ERP\\ Module}} & \textbf{\makecell{Attention \\Score}} & \textbf{Interpretation} \\
+\hline
+Module\_1  & 0.07 & Low importance; likely non-critical table \\
+Module\_2  & 0.09 & Moderate relevance \\
+Module\_3  & 0.05 & Minimal impact \\
+Module\_4  & 0.13 & High dependency weight \\
+Module\_5  & 0.17 & Most influential — likely a central or shared table \\
+Module\_6  & 0.11 & Strong contextual role \\
+Module\_7  & 0.04 & Negligible attention; possibly isolated module \\
+Module\_8  & 0.12 & Important secondary dependency \\
+Module\_9  & 0.10 & Supportive of prediction context \\
+Module\_10 & 0.12 & High final-context relevance (positionally important) \\
+\hline
+\end{tabular}
+\label{tab:attention_scores}
+\end{table}
+
+
+Remarkably, Module\_5 had the most critical attention weight (0.17), implying that it plays a crucial part in affecting predictions.  Module\_4, Module\_6, Module\_8, and Module\_10 also recorded relatively high attention values, ranging from 0.11 to 0.13. These modules appear to serve as mediators that facilitate the model's learning of dependencies. 
+
+On the other hand, the modules with the lowest attention scores were Module\_1,  Module\_3, and Module\_7.  Their little impact points to a small or isolated part in the overall dependence structure, suggesting independent or specialized features with fewer connections throughout the ERP ecosystem. 
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/score.png}
+    \caption{ ERP module with attention score}
+    \label{score}
+\end{figure}
+
+In addition to confirming the model's capability to focus on relevant components, these attention-weight patterns provide system managers and developers with valuable information.  %Organizations can better plan updates, allocate resources, and manage risks related to changes in essential modules by identifying which modules play dominant roles in dependency dynamics. 
+
+\subsection{Discussion of the cloud ERP use cases}
+Intelligent, self-adaptive backend systems now have more options because of the development of cloud-based ERP solutions.  There are valuable prospects in modular system management when deep learning is integrated into ERP structures, especially when models like BiLSTM are paired with attention mechanisms.  
+The outputs of the suggested model provide insightful information for potential deployment situations, even though it has not yet been integrated into a real production system.  It would make sense to incorporate the BiLSTM-Attention model as a microservice into a cloud-native ERP system, allowing it to detect latent dependence patterns and actively examine module sequences.  %The model can support important ERP tasks, such as module orchestration, load management, and dependency-aware workflow optimization, by identifying clusters of dependent modules and calculating their contextual significance. 
+
+To illustrate the potential integration of the proposed BiLSTM-Attention microservice within a cloud-native ERP environment, Figure~\ref{cloud} shows how the model can interface with the ERP frontend, a cloud platform (e.g., AWS, Azure, or GCP), and monitoring services. The architecture supports dynamic load balancing, autoscaling, and intelligent failure prevention using real-time attention feedback.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Fig/Untitled Diagram.drawio.png}
+    \caption{ Cloud-native ERP architecture integrating BiLSTM-Attention microservice for real-time load balancing, resource scheduling, and monitoring}
+    \label{cloud}
+\end{figure}
+
+\subsubsection{Intelligent Load Management in Cloud ERP}
+Forecasting the relative relevance or complexity of modules is crucial in cloud-hosted ERP settings, as computational demands vary significantly between modules.  The model can help determine which modules have high dependence weights, indicating interdependent modules that require a higher computational allocation. It can also redistribute resources through intelligent load-balancing mechanisms and group module execution based on real-time dependency clustering.
+
+%\subsubsection{Real-Time Resource Scheduling in SaaS ERP}
+%Module invocations in SaaS-based ERP systems are frequently reliant on real-time processes and user activity.  The suggested model may be used internally to evaluate module call sequences and deliver accurate forecasts continually. 
+%\begin{itemize}
+   % \item Probable bottlenecks generated by high-dependency modules,
+  %  \item Imminent resource usage peaks, prompting auto-scaling,
+   % \item Crucial operations that may trigger cascading delays or failures.
+%\end{itemize}
+%By combining the model with the cloud backend, providers can dynamically adjust service replicas, memory allocations, and caching strategies.
+
+
+\subsubsection{Fault Tolerance and Risk Management} 
+The stability of the system is primarily dependent on modules that receive regular high attention weights.  These modules may become single points of failure if they are not adequately monitored and maintained.  The model enables the early identification of delicate dependence networks, automated redirection to backup services or redundant paths, and pinpointing locations that require modular redesign due to high dependence loads. 
+This enhances the ERP system’s overall stability and supports better architectural planning.
+
+\subsubsection{Modularity Scaling and Billing Transparency} 
+Cloud providers commonly employ usage-based pricing strategies.  Forecasting module dependencies and the computational weight associated with them becomes crucial in this situation.  With precise, attention-driven forecasts, SaaS and ERP providers can assign cost weights to modules based on expected usage and complexity, introduce more transparent billing for operations involving heavy computational paths, and offer differentiated pricing tiers for user roles and workload types.
+
+%\subsubsection{Integration Roadmap for Cloud Deployment} 
+%The architecture and results of the suggested model are ready for the cloud, even if a full-scale deployment is not included in this study.  A containerized microservices architecture may be used for future integration: 
+
+%\begin{itemize}
+    %\item Deployment: Containerized through Docker and deployed behind an API gateway (e.g., FastAPI or Flask REST),
+   % \item Scaling: Managed utilizing orchestration platforms such as Kubernetes or serverless environments like AWS Lambda,
+   % \item Monitoring: Incorporated with cloud-native observability tools (e.g., AWS CloudWatch, Azure Monitor).
+%\end{itemize}
+
+
+
+\section{Conclusion}\label{sec5}
+This study proposes a unified and intelligent framework by introducing an approach to enhance traditional ERP systems, leveraging the benefits of deep learning technology and cloud computing. The BiLSTM-Attention model, proposed in the study, is effective in modeling nonlinear sequential constraints within ERP modules and provides interpretability due to the attention mechanism, making it especially appropriate in cases of intricate inter-module relationships. Results on an officially released ERP dependency evaluation dataset show that the presented model significantly outperforms traditional machine learning and is even the strongest in terms of overall accuracy, precision, recall, and F1-score when competing with other deep learning-based models.
+Although the model has shown promising results, it has not been deployed and tested in a real-life situation. Latency, complexity of integration, and handling live data are other challenging issues that have not been thoroughly examined. The domain-specific dataset also restricts generalizability to diverse ERP setups. The following steps in Future studies must concentrate on the real-world deployment to prove the effectiveness of the approach in an operational environment, on applying federated learning ideas to ensure data privacy, and on the possibility of continuously learning new ERP schemas. It is also possible to enhance the model's usefulness by utilizing it in real-time decision dashboards. The paper presents preconditioned intelligent, cloud-based ERP systems and explores the future development of this niche at the intersection of AI and enterprise software.
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{Bibliography}
+
+\end{document}

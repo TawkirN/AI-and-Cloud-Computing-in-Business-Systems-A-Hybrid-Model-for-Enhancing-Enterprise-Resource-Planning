@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Hybrid Model | Implementation Guide</title>
+  <meta name="description" content="Implementation and reproducibility guide for the AI and cloud ERP research repository, distinguishing direct evidence from conceptual cloud-integration guidance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="page-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-badge">IMP</span>
+        <span class="nav-title">Implementation Guide</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#artifact-map">Artifacts</a></li>
+        <li><a href="#experiment">Experiment</a></li>
+        <li><a href="#cloud-path">Cloud Path</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero" id="top">
+    <div class="container">
+      <div class="page-hero-grid">
+        <div class="reveal">
+          <div class="badge-row">
+            <span class="eyebrow-accent">Reproducibility Guide</span>
+            <span class="eyebrow">Plain HTML/CSS/JS</span>
+            <span class="eyebrow">GitHub Pages ready</span>
+          </div>
+          <h1 class="page-title">Implementation notes grounded in what the paper actually provides</h1>
+          <p class="page-subtitle">
+            This page explains what is directly reproducible from the repository,
+            what has been reconstructed for presentation only, and how the paper's
+            cloud ERP integration ideas should be interpreted without overstating them as completed deployment code.
+          </p>
+          <div class="action-row">
+            <a class="btn btn-primary" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/blob/main/DEPLOYMENT.md" target="_blank" rel="noreferrer">Deployment notes</a>
+            <a class="btn btn-secondary" href="index.html">Main portal</a>
+            <a class="btn btn-secondary" href="report.html">HTML report</a>
+          </div>
+        </div>
+        <aside class="hero-panel reveal">
+          <div class="panel-section">
+            <div class="panel-kicker">Directly included</div>
+            <p>Paper PDF, LaTeX source, bibliography, original figures, exact reported metrics, exact attention scores, and generated SVG visualizations.</p>
+          </div>
+          <div class="panel-section">
+            <div class="panel-kicker">Reconstructed only</div>
+            <p>Interactive epoch curves for training accuracy and loss are derived from the published figures because raw logs were not present.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="artifact-map">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Artifact Map</div>
+          <h2 class="section-title">Repository components and their purpose</h2>
+        </div>
+        <div class="page-grid">
+          <article class="page-panel reveal">
+            <h3>Curated paper structure</h3>
+            <ul class="feature-list">
+              <li><code>paper/erp-hybrid-model-paper.pdf</code> contains the downloadable paper copy.</li>
+              <li><code>paper/source/</code> mirrors the original LaTeX manuscript bundle.</li>
+              <li><code>citations/</code> contains BibTeX and citation metadata.</li>
+            </ul>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Web and presentation layer</h3>
+            <ul class="feature-list">
+              <li><code>docs/index.html</code> is the main research portal.</li>
+              <li><code>docs/report.html</code>, <code>docs/poster.html</code>, and <code>docs/implementation.html</code> provide alternate views.</li>
+              <li><code>docs/assets/</code> contains published site images, charts, data, and the paper PDF.</li>
+            </ul>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Data layer</h3>
+            <ul class="feature-list">
+              <li><code>data/baseline_metrics.csv</code> and <code>data/attention_scores.csv</code> are exact table exports.</li>
+              <li><code>data/reconstructed_training_curves.csv</code> is presentation support data only.</li>
+              <li><code>data/research_data.json</code> feeds the docs site and keeps provenance in one place.</li>
+            </ul>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Automation</h3>
+            <ul class="feature-list">
+              <li><code>scripts/generate_visualizations.py</code> copies assets, writes data exports, and builds the SVG gallery.</li>
+              <li><code>scripts/refresh_assets.sh</code> reruns the generator.</li>
+              <li><code>scripts/check-js.sh</code> checks the website JavaScript syntax with Node.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experiment">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Experiment</div>
+          <h2 class="section-title">Reported experimental setup from the paper</h2>
+        </div>
+        <div class="split-layout">
+          <article class="page-panel reveal">
+            <h3>Environment</h3>
+            <ul class="feature-list">
+              <li>Google Colaboratory</li>
+              <li>NVIDIA Tesla T4 GPU with 12 GB VRAM</li>
+              <li>Python 3.10</li>
+              <li>TensorFlow 2.13</li>
+              <li>Pandas and Scikit-learn</li>
+              <li>Matplotlib for training-curve visualization</li>
+            </ul>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Important repository boundary</h3>
+            <p>The environment above is reported in the manuscript, but the repository does not contain runnable notebooks, package lockfiles, or the ERP dataset needed to replay training end-to-end.</p>
+            <p>The repo therefore focuses on faithful publication packaging rather than claiming full training reproducibility that the source bundle does not support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cloud-path">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Cloud Path</div>
+          <h2 class="section-title">How to read the cloud integration claims correctly</h2>
+        </div>
+        <div class="formula-grid">
+          <article class="formula-card reveal">
+            <h3>Dynamic resource allocation</h3>
+            <div class="formula"><code>R_i = alpha_i * C_i</code></div>
+            <p class="chart-note">Interpreted as attention-informed scaling of module compute demand.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Fault-prone dependency centrality</h3>
+            <div class="formula"><code>D_k = sum I(M_k in T_i) * alpha_ik</code></div>
+            <p class="chart-note">Used to reason about modules that may require stronger failover strategies.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Microservice inference</h3>
+            <div class="formula"><code>f_theta: T -&gt; c -&gt; y_hat</code></div>
+            <p class="chart-note">Represents the prediction engine as a stateless AI service within cloud-native ERP architecture.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Scope statement</h3>
+            <p>The paper describes a formal integration pathway for cloud ERP use, but it also states that a full physical deployment was not performed in the current study. The website preserves that distinction everywhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Workflow</div>
+          <h2 class="section-title">How to refresh and maintain the public artifact</h2>
+        </div>
+        <div class="page-grid">
+          <article class="page-panel reveal">
+            <h3>Refresh generated assets</h3>
+            <pre class="code-block"><code>bash scripts/refresh_assets.sh</code></pre>
+            <p>This updates the CSV exports, combined JSON, copied paper assets, and SVG visualizations.</p>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Check site JavaScript</h3>
+            <pre class="code-block"><code>bash scripts/check-js.sh</code></pre>
+            <p>If Node is installed, the script validates <code>docs/script.js</code> with <code>node --check</code>.</p>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Metadata normalization</h3>
+            <p>The repository aligns the public citation and site metadata to the official IEEE indexing record because the local LaTeX bundle still shows a stale conference header from an older template.</p>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Why the training curves are labeled</h3>
+            <p>The interactive line charts are useful for the portal, but they are explicitly marked as reconstructions because the repo includes only the rendered figures, not raw epoch logs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deploy">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Deploy</div>
+          <h2 class="section-title">GitHub Pages publication path</h2>
+        </div>
+        <div class="split-layout">
+          <article class="page-panel reveal">
+            <h3>Pages configuration</h3>
+            <ol class="feature-list">
+              <li>Push the repository to GitHub.</li>
+              <li>Open <code>Settings -&gt; Pages</code>.</li>
+              <li>Select <code>Deploy from a branch</code>.</li>
+              <li>Choose the default branch and the <code>/docs</code> folder.</li>
+            </ol>
+          </article>
+          <article class="page-panel reveal">
+            <h3>Expected site URL</h3>
+            <pre class="code-block"><code>https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/</code></pre>
+            <p>The root repository also includes a markdown deployment guide in the GitHub repo for contributors who want the non-site version of the same workflow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="btn btn-primary back-to-top" id="backToTop" type="button">Top</button>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-shell">
+        <p>Implementation guide for the AI + Cloud ERP repository artifact.</p>
+        <div class="footer-links">
+          <a href="index.html">Portal</a>
+          <a href="report.html">Report</a>
+          <a href="poster.html">Poster</a>
+          <a href="assets/paper/erp-hybrid-model-paper.pdf">Paper PDF</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

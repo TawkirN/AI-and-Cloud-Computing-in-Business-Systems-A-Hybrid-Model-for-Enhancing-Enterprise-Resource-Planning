@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI + Cloud ERP Research Portal | IEEE CSITSS 2025</title>
+  <meta name="description" content="Research portal for the published IEEE paper on AI and cloud computing in ERP systems, featuring the BiLSTM-Attention model, methodology diagrams, results dashboard, and publication assets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="nav-badge">ERP</span>
+        <span class="nav-title">AI + Cloud ERP</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#lab">Visual Lab</a></li>
+        <li><a href="#cloud">Cloud ERP</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#assets">Assets</a></li>
+        <li><a href="#citation">Citation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="eyebrow-row">
+            <span class="eyebrow-accent">Published IEEE Paper</span>
+            <span class="eyebrow">CSITSS 2025</span>
+            <span class="eyebrow">Document ID 11295090</span>
+          </div>
+          <h1 class="hero-title">Modernizing ERP with a Hybrid AI + Cloud Framework</h1>
+          <p class="hero-subtitle">
+            This portal packages the published research artifact for
+            <strong>AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning</strong>
+            into a cleaner public-facing repository, with publication-backed visuals, architecture storytelling, and a data-conscious results dashboard.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#results">Open results dashboard</a>
+            <a class="btn btn-secondary" href="report.html">Read HTML report</a>
+            <a class="btn btn-secondary" href="implementation.html">Implementation guide</a>
+            <a class="btn btn-secondary" href="poster.html">Poster view</a>
+            <a class="btn btn-ghost" href="assets/paper/erp-hybrid-model-paper.pdf">Download paper PDF</a>
+          </div>
+
+          <div class="stats-grid" style="margin-top: 26px;">
+            <div class="metric-card">
+              <strong data-counter="91.2" data-suffix="%">0%</strong>
+              <span>Best reported accuracy</span>
+            </div>
+            <div class="metric-card">
+              <strong data-counter="90.1" data-suffix="%">0%</strong>
+              <span>F1-score of the proposed model</span>
+            </div>
+            <div class="metric-card">
+              <strong data-counter="0.17">0</strong>
+              <span>Highest module attention score</span>
+            </div>
+            <div class="metric-card">
+              <strong data-counter="50">0</strong>
+              <span>Training epochs reported</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal">
+          <div class="panel-section">
+            <div class="panel-kicker">Publication Record</div>
+            <p><strong>Venue:</strong> 2025 9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS)</p>
+            <p><strong>Publication date:</strong> November 20, 2025</p>
+            <p><strong>Authors:</strong> Md Anisur Rahman Chowdhury, Khandakar Rabbi Ahmed, Kefei Wang, Sabrina Mohona, Shahriar Alam Robin, and Shah Tawkir Nesar</p>
+          </div>
+          <div class="panel-section">
+            <div class="panel-kicker">Research Focus</div>
+            <p>BiLSTM-Attention is used to model ERP module relationships so cloud-hosted enterprise systems can improve dependency awareness, resource allocation, and decision support.</p>
+            <div class="badge-stack">
+              <span class="micro-badge">ERP dependency learning</span>
+              <span class="micro-badge">Cloud-native integration path</span>
+              <span class="micro-badge">Attention-based interpretability</span>
+            </div>
+          </div>
+          <div class="panel-section">
+            <div class="panel-kicker">Quick Links</div>
+            <div class="profile-links">
+              <a class="profile-link" href="https://ieeexplore.ieee.org/abstract/document/11295090" target="_blank" rel="noreferrer">IEEE Xplore</a>
+              <a class="profile-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQyywPoAAAAJ&citation_for_view=NQyywPoAAAAJ:iH-uZ7U-co4C" target="_blank" rel="noreferrer">Google Scholar</a>
+              <a class="profile-link" href="https://youtu.be/uNHUZU78gS4" target="_blank" rel="noreferrer">Overview video</a>
+              <a class="profile-link" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning" target="_blank" rel="noreferrer">GitHub repo</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Overview</div>
+          <h2 class="section-title">What the paper contributes</h2>
+          <p class="section-subtitle">
+            The paper frames ERP modernization as a combined AI and cloud problem:
+            the model must understand module-level dependencies, while the deployment model must remain scalable and interpretable in a cloud-hosted business environment.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card reveal">
+            <h3>Problem framing</h3>
+            <p>Traditional ERP systems often lack the flexibility and real-time intelligence needed for modern enterprise operations, especially when module relationships become dense and difficult to optimize.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Technical core</h3>
+            <p>The proposed BiLSTM-Attention architecture captures sequential ERP dependencies from both directions and adds attention weights to expose which modules matter most to the prediction.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Enterprise relevance</h3>
+            <p>The resulting predictions support risk management, intelligent load balancing, structural analysis, and cloud-aware resource decisions in ERP service ecosystems.</p>
+          </article>
+        </div>
+
+        <div class="split-layout" style="margin-top: 18px;">
+          <article class="quote-box reveal">
+            <h3>Publication-aligned summary</h3>
+            <p>The proposed model beats the best non-proposed baseline by <strong id="bestBaselineDelta">5.9%</strong> accuracy points, while the most salient component in the attention analysis is <strong id="topAttentionModule">Module_5 (0.17)</strong>.</p>
+            <p class="provenance-note">The site uses exact values where the paper provides them and clearly labels reconstructed elements only when raw logs are absent from the repository.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Repository cleanup goals</h3>
+            <ul class="feature-list">
+              <li>Expose the paper, source, figures, and citation artifacts in a cleaner structure.</li>
+              <li>Turn reported tables into machine-readable CSV and JSON files.</li>
+              <li>Present the work through a GitHub Pages portal, report page, poster page, and implementation guide.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="method">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Method</div>
+          <h2 class="section-title">From ERP metadata to cloud-aware decision support</h2>
+          <p class="section-subtitle">
+            The methodology starts with ERP module dependency metadata, applies sequence-oriented preprocessing, learns contextual interactions with BiLSTM-Attention, and then maps the output to a cloud ERP integration pathway.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <div class="story-grid">
+            <article class="story-card reveal">
+              <h3>1. Data collection</h3>
+              <p>The paper references the ERP Module-Table Dependency Dataset and models module codes, table counts, dependency counts, and complexity indicators.</p>
+            </article>
+            <article class="story-card reveal">
+              <h3>2. Preprocessing</h3>
+              <p>Missing values are handled, categorical data is encoded, numerical features are normalized, and linked modules are converted into ordered sequences.</p>
+            </article>
+            <article class="story-card reveal">
+              <h3>3. Hybrid modeling</h3>
+              <p>BiLSTM captures forward and backward sequence context, while attention weights highlight the most influential ERP modules.</p>
+            </article>
+          </div>
+          <figure class="card media-card reveal">
+            <img src="assets/images/methodology-workflow.png" alt="Methodology workflow diagram showing data collection, preprocessing, AI model training, cloud integration, and evaluation.">
+            <figcaption class="figure-caption">Methodology figure converted from the paper source bundle.</figcaption>
+          </figure>
+        </div>
+
+        <div class="split-layout" style="margin-top: 22px;">
+          <figure class="card media-card reveal">
+            <img src="assets/images/bilstm-attention-architecture.png" alt="Diagram of the BiLSTM-Attention architecture for ERP module dependency prediction.">
+            <figcaption class="figure-caption">Published architecture diagram for the proposed BiLSTM-Attention model.</figcaption>
+          </figure>
+
+          <article class="card reveal">
+            <h3>Architecture explorer</h3>
+            <div class="detail-tabs">
+              <button type="button" data-arch-step="collection">Collection</button>
+              <button type="button" data-arch-step="preprocessing">Preprocessing</button>
+              <button type="button" data-arch-step="bilstm">BiLSTM</button>
+              <button type="button" data-arch-step="attention">Attention</button>
+              <button type="button" data-arch-step="cloud">Cloud path</button>
+            </div>
+            <div class="detail-panel">
+              <h3 id="archDetailTitle">Data collection and ERP metadata modeling</h3>
+              <p id="archDetailText"></p>
+              <ul class="feature-list" id="archDetailList"></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="split-layout" style="margin-top: 22px;">
+          <figure class="card media-card reveal">
+            <img src="assets/images/cloud-erp-architecture.png" alt="Cloud-native ERP architecture with a BiLSTM-Attention microservice and monitoring components.">
+            <figcaption class="figure-caption">Cloud-native integration diagram included with the paper source bundle.</figcaption>
+          </figure>
+          <article class="card reveal">
+            <h3>What is verified vs conceptual</h3>
+            <ul class="feature-list">
+              <li><strong>Verified in the paper:</strong> model design, reported metrics, attention table, hyperparameters, and training behavior figures.</li>
+              <li><strong>Conceptual but paper-backed:</strong> the cloud-native ERP integration pathway for autoscaling, fault tolerance, and microservice deployment.</li>
+              <li><strong>Not present in the repository:</strong> raw ERP dataset, live deployment code, and original per-epoch training logs.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Results</div>
+          <h2 class="section-title">Interactive results dashboard</h2>
+          <p class="section-subtitle">
+            These views combine exact reported metrics with charted comparisons and one clearly identified reconstructed training series derived from the published figures.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="metric-card reveal">
+            <strong>89.5%</strong>
+            <span>Precision</span>
+          </article>
+          <article class="metric-card reveal">
+            <strong>90.8%</strong>
+            <span>Recall</span>
+          </article>
+          <article class="metric-card reveal">
+            <strong>90.1%</strong>
+            <span>F1-score</span>
+          </article>
+          <article class="metric-card reveal">
+            <strong>85.3%</strong>
+            <span>Best baseline accuracy (Random Forest)</span>
+          </article>
+        </div>
+
+        <div class="chart-grid" style="margin-top: 18px;">
+          <article class="chart-card reveal">
+            <h3>Exact baseline comparison</h3>
+            <div style="height: 340px;">
+              <canvas id="performanceChart" aria-label="Grouped bar chart of published model metrics"></canvas>
+            </div>
+            <p class="chart-note">All bar values come directly from the model comparison table reported in the paper.</p>
+          </article>
+
+          <article class="chart-card reveal">
+            <h3>Attention allocation by module</h3>
+            <div style="height: 340px;">
+              <canvas id="attentionChart" aria-label="Doughnut chart of module attention scores"></canvas>
+            </div>
+            <p class="chart-note">Exact attention shares are taken from the module interpretation table. They sum to 1.00.</p>
+          </article>
+        </div>
+
+        <div class="chart-grid" style="margin-top: 18px;">
+          <article class="chart-card reveal">
+            <h3>Model-shape comparison</h3>
+            <div style="height: 360px;">
+              <canvas id="radarChart" aria-label="Radar chart comparing Random Forest, GRU, and BiLSTM-Attention"></canvas>
+            </div>
+            <p class="chart-note">The proposed model improves across all four reported evaluation dimensions, not just a single metric.</p>
+          </article>
+
+          <article class="chart-card reveal">
+            <h3>Reconstructed training behavior</h3>
+            <div class="toggle-row" style="margin-bottom: 12px;">
+              <button type="button" data-training-mode="accuracy">Accuracy</button>
+              <button type="button" data-training-mode="loss">Loss</button>
+            </div>
+            <div style="height: 360px;">
+              <canvas id="trainingChart" aria-label="Line chart for reconstructed accuracy or loss curves"></canvas>
+            </div>
+            <p class="chart-note">This line chart is reconstructed from the published training figures because raw epoch logs were not included in the repository.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Visual Lab</div>
+          <h2 class="section-title">Six supporting analytics views</h2>
+          <p class="section-subtitle">
+            The README and website both surface the required visualization set. Every chart here is grounded in the paper's reported tables, attention scores, or clearly marked reconstructed training traces.
+          </p>
+        </div>
+
+        <div class="viz-gallery">
+          <article class="viz-card reveal">
+            <h3>DistPlot</h3>
+            <img src="assets/images/attention-distplot.svg" alt="Distribution plot of ERP module attention scores.">
+            <p class="chart-note">Distribution of the 10 exact attention scores reported for ERP modules.</p>
+          </article>
+          <article class="viz-card reveal">
+            <h3>Pie Chart</h3>
+            <img src="assets/images/attention-pie.svg" alt="Pie chart of attention share across ERP modules.">
+            <p class="chart-note">Share view of the same exact module attention weights, highlighting Module_5 as the dominant component.</p>
+          </article>
+          <article class="viz-card reveal">
+            <h3>ViolinPlot</h3>
+            <img src="assets/images/model-family-violin.svg" alt="Violin plot showing reported metrics grouped by model family.">
+            <p class="chart-note">Small-sample violin view of reported metric distributions across traditional ML, sequence DL, and proposed model families.</p>
+          </article>
+          <article class="viz-card reveal">
+            <h3>HeatMap</h3>
+            <img src="assets/images/performance-heatmap.svg" alt="Heatmap of baseline model metrics.">
+            <p class="chart-note">Matrix rendering of the exact model comparison table from the paper.</p>
+          </article>
+          <article class="viz-card reveal">
+            <h3>PairPlot</h3>
+            <img src="assets/images/metrics-pairplot.svg" alt="Pairplot of model precision, recall, F1-score, and accuracy.">
+            <p class="chart-note">Scatter-matrix view of the four evaluation metrics across the five published models.</p>
+          </article>
+          <article class="viz-card reveal">
+            <h3>JointPlot</h3>
+            <img src="assets/images/precision-recall-jointplot.svg" alt="Joint plot of precision and recall values across models.">
+            <p class="chart-note">Precision versus recall relationship with marginal histograms, built from exact table values.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cloud">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Cloud ERP</div>
+          <h2 class="section-title">Business-system implications of the model</h2>
+          <p class="section-subtitle">
+            The paper does not claim a production deployment, but it formalizes how attention-aware dependency prediction can support cloud ERP operations in realistic service environments.
+          </p>
+        </div>
+
+        <div class="use-case-grid">
+          <article class="card reveal">
+            <h3>Intelligent load management</h3>
+            <p>High-dependency modules can be identified earlier and assigned more compute or routing priority in cloud-hosted ERP systems where module demand varies sharply.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Fault tolerance and risk management</h3>
+            <p>Modules with consistently high attention can be monitored as possible dependency hubs or failure multipliers inside complex ERP ecosystems.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Billing and modular transparency</h3>
+            <p>The paper suggests that dependency-aware compute weighting could support more transparent cost attribution for modules with heavier computational paths.</p>
+          </article>
+        </div>
+
+        <div class="formula-grid" style="margin-top: 18px;">
+          <article class="formula-card reveal">
+            <h3>Dynamic resource allocation</h3>
+            <div class="formula"><code>R_i = alpha_i * C_i</code></div>
+            <p class="chart-note">Compute allocation is scaled by the attention-informed importance of each module.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Dependency centrality</h3>
+            <div class="formula"><code>D_k = sum I(M_k in T_i) * alpha_ik</code></div>
+            <p class="chart-note">The paper uses this formalism to discuss fault-prone central dependencies in ERP workflows.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Inference as a cloud microservice</h3>
+            <div class="formula"><code>f_theta: T -&gt; c -&gt; y_hat</code></div>
+            <p class="chart-note">The BiLSTM-Attention engine is framed as a stateless service that can interface with modular ERP services.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Publication integrity note</h3>
+            <p>The model is experimentally validated for prediction quality. The operational cloud use cases remain a paper-backed integration pathway, not a claimed deployed production system.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="video">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Video</div>
+          <h2 class="section-title">Research overview walkthrough</h2>
+          <p class="section-subtitle">
+            The repository also links to the author's public video overview, giving visitors a second way to understand the motivation, architecture, and outcomes of the work.
+          </p>
+        </div>
+        <div class="split-layout">
+          <article class="card reveal">
+            <h3>Why include the video here</h3>
+            <p>The site already exposes the paper, source files, and charted results. The embedded overview adds a communication layer for readers who want a faster narrative path through the same published work.</p>
+            <div class="asset-links" style="margin-top: 14px;">
+              <a class="asset-link" href="https://youtu.be/uNHUZU78gS4" target="_blank" rel="noreferrer">Open on YouTube</a>
+              <a class="asset-link" href="report.html">Read the HTML report</a>
+            </div>
+          </article>
+          <div class="video-embed reveal">
+            <iframe
+              src="https://www.youtube.com/embed/uNHUZU78gS4"
+              title="Research overview video for the ERP hybrid model paper"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="assets">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Assets</div>
+          <h2 class="section-title">What the repository now exposes</h2>
+          <p class="section-subtitle">
+            The project has been reorganized so the paper, source files, chart assets, and supporting pages are easier to discover and reuse.
+          </p>
+        </div>
+
+        <div class="asset-grid">
+          <article class="asset-card reveal">
+            <h3>Paper package</h3>
+            <p>Camera-ready PDF copy for the public portal plus a curated `paper/` directory that mirrors the original source bundle.</p>
+            <div class="asset-links">
+              <a class="asset-link" href="assets/paper/erp-hybrid-model-paper.pdf">Paper PDF</a>
+              <a class="asset-link" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/tree/main/paper" target="_blank" rel="noreferrer">Paper directory</a>
+            </div>
+          </article>
+          <article class="asset-card reveal">
+            <h3>Machine-readable research data</h3>
+            <p>Exact metrics, attention scores, and reconstructed training curves are published as CSV and JSON for traceable reuse.</p>
+            <div class="asset-links">
+              <a class="asset-link" href="assets/data/research_data.json">research_data.json</a>
+              <a class="asset-link" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/tree/main/data" target="_blank" rel="noreferrer">Data folder</a>
+            </div>
+          </article>
+          <article class="asset-card reveal">
+            <h3>Alternative views</h3>
+            <p>Beyond the main portal, the site now includes a narrative HTML report, a deployment-aware implementation guide, and a poster-style summary page.</p>
+            <div class="asset-links">
+              <a class="asset-link" href="report.html">Report</a>
+              <a class="asset-link" href="implementation.html">Implementation</a>
+              <a class="asset-link" href="poster.html">Poster</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout reveal" style="margin-top: 18px;">
+          <strong>Publication metadata note:</strong>
+          <span id="metadataNote">Conference and publication metadata are aligned to the official indexing record. The bundled LaTeX source retains an older first-page header from an earlier template.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Citation</div>
+          <h2 class="section-title">How to cite and explore the research</h2>
+          <p class="section-subtitle">
+            Citation files are available in both BibTeX and GitHub-native formats, and the repository now makes the key publication paths obvious.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <article class="card reveal">
+            <h3>BibTeX</h3>
+            <pre class="code-block"><code>@inproceedings{chowdhury2025erpcloudai,
+  author    = {Md Anisur Rahman Chowdhury and Khandakar Rabbi Ahmed and Kefei Wang and Sabrina Mohona and Shahriar Alam Robin and Shah Tawkir Nesar},
+  title     = {AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning},
+  booktitle = {2025 9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS)},
+  pages     = {1--6},
+  year      = {2025},
+  url       = {https://ieeexplore.ieee.org/abstract/document/11295090},
+  note      = {IEEE Xplore document 11295090}
+}</code></pre>
+            <p class="chart-note">Repository citation metadata is also published via `CITATION.cff`.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Research links</h3>
+            <div class="profile-links">
+              <a class="profile-link" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning" target="_blank" rel="noreferrer">Repository</a>
+              <a class="profile-link" href="https://ieeexplore.ieee.org/abstract/document/11295090" target="_blank" rel="noreferrer">IEEE record</a>
+              <a class="profile-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQyywPoAAAAJ&citation_for_view=NQyywPoAAAAJ:iH-uZ7U-co4C" target="_blank" rel="noreferrer">Scholar record</a>
+              <a class="profile-link" href="https://youtu.be/uNHUZU78gS4" target="_blank" rel="noreferrer">YouTube overview</a>
+            </div>
+            <div class="callout" style="margin-top: 18px;">
+              <strong>Repository integrity:</strong> No fake metrics were added. The generated charts only reframe the paper's own tables, attention scores, figures, and clearly labeled reconstructed traces.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="btn btn-primary back-to-top" id="backToTop" type="button">Top</button>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-shell">
+        <p>Research portal for the published IEEE paper on AI and cloud-enhanced ERP systems.</p>
+        <div class="footer-links">
+          <a href="report.html">Report</a>
+          <a href="implementation.html">Implementation</a>
+          <a href="poster.html">Poster</a>
+          <a href="assets/paper/erp-hybrid-model-paper.pdf">Paper PDF</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

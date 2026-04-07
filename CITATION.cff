@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this repository or its research assets, please cite the paper."
+title: "AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning"
+type: software
+authors:
+  - family-names: "Chowdhury"
+    given-names: "Md Anisur Rahman"
+  - family-names: "Ahmed"
+    given-names: "Khandakar Rabbi"
+  - family-names: "Wang"
+    given-names: "Kefei"
+  - family-names: "Mohona"
+    given-names: "Sabrina"
+  - family-names: "Robin"
+    given-names: "Shahriar Alam"
+  - family-names: "Nesar"
+    given-names: "Shah Tawkir"
+repository-code: "https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning"
+url: "https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning"
+license: "MIT"
+date-released: 2025-11-20
+preferred-citation:
+  type: conference-paper
+  title: "AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning"
+  authors:
+    - family-names: "Chowdhury"
+      given-names: "Md Anisur Rahman"
+    - family-names: "Ahmed"
+      given-names: "Khandakar Rabbi"
+    - family-names: "Wang"
+      given-names: "Kefei"
+    - family-names: "Mohona"
+      given-names: "Sabrina"
+    - family-names: "Robin"
+      given-names: "Shahriar Alam"
+    - family-names: "Nesar"
+      given-names: "Shah Tawkir"
+  year: 2025
+  conference: "2025 9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS)"
+  start: 1
+  end: 6
+  url: "https://ieeexplore.ieee.org/abstract/document/11295090"

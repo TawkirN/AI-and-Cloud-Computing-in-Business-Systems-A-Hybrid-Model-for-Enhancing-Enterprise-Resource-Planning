@@ -1,0 +1,6 @@
+model,family,precision,recall,f1_score,accuracy
+Logistic Regression,Traditional ML,84.0,79.5,81.7,82.7
+Random Forest,Traditional ML,87.5,83.0,85.2,85.3
+Support Vector Machine,Traditional ML,80.2,77.0,78.6,79.4
+Gated Recurrent Unit,Sequence DL,85.0,86.5,85.7,83.2
+BiLSTM-Attention,Proposed,89.5,90.8,90.1,91.2

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Hybrid Model | Poster View</title>
+  <meta name="description" content="Poster-style overview of the published IEEE paper on AI and cloud computing in ERP systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="page-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-badge">PST</span>
+        <span class="nav-title">Poster View</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#poster">Poster</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero" id="poster">
+    <div class="container poster-shell">
+      <div class="badge-row reveal">
+        <span class="eyebrow-accent">Poster Summary</span>
+        <span class="eyebrow">ERP modernization</span>
+        <span class="eyebrow">BiLSTM-Attention</span>
+        <span class="eyebrow">Cloud-native framing</span>
+      </div>
+      <h1 class="page-title reveal">AI and Cloud Computing in Business Systems</h1>
+      <p class="page-subtitle reveal">
+        Poster-style summary of the published paper:
+        <strong>A Hybrid Model for Enhancing Enterprise Resource Planning</strong>.
+      </p>
+
+      <div class="poster-grid" style="margin-top: 24px;">
+        <div class="poster-stack">
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Research Aim</div>
+            <p>Use AI and cloud computing together to improve ERP decision support, interpret module relationships, and support scalable enterprise operations.</p>
+          </article>
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Core Metrics</div>
+            <strong class="big-number">91.2%</strong>
+            <p>Accuracy with the proposed BiLSTM-Attention model, alongside 89.5% precision, 90.8% recall, and 90.1% F1-score.</p>
+          </article>
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Top Attention Insight</div>
+            <strong class="big-number">Module_5</strong>
+            <p>Highest reported attention score: 0.17, suggesting the most influential role in ERP dependency prediction.</p>
+          </article>
+        </div>
+
+        <div class="poster-stack">
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Modeling Pipeline</div>
+            <img src="assets/images/methodology-workflow.png" alt="Workflow poster panel for methodology.">
+          </article>
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Architecture</div>
+            <img src="assets/images/bilstm-attention-architecture.png" alt="Architecture poster panel for BiLSTM-Attention.">
+          </article>
+        </div>
+      </div>
+
+      <div class="poster-grid" style="margin-top: 18px;">
+        <div class="poster-stack">
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">What the model adds</div>
+            <ul class="feature-list">
+              <li>Bidirectional sequence context for module dependency learning.</li>
+              <li>Attention-based interpretability for module influence analysis.</li>
+              <li>Cloud ERP integration pathway for autoscaling, monitoring, and risk-aware orchestration.</li>
+            </ul>
+          </article>
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Visual evidence</div>
+            <img src="assets/images/performance-heatmap.svg" alt="Heatmap poster panel of model metrics.">
+          </article>
+        </div>
+
+        <div class="poster-stack">
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Module attention distribution</div>
+            <img src="assets/images/attention-pie.svg" alt="Pie chart poster panel showing attention share across modules.">
+          </article>
+          <article class="poster-panel reveal">
+            <div class="panel-kicker">Precision vs recall</div>
+            <img src="assets/images/precision-recall-jointplot.svg" alt="Jointplot poster panel of precision and recall.">
+          </article>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="resources">
+    <div class="container">
+      <div class="page-grid">
+        <article class="page-panel reveal">
+          <h3>Resource links</h3>
+          <div class="asset-links">
+            <a class="asset-link" href="index.html">Main portal</a>
+            <a class="asset-link" href="report.html">HTML report</a>
+            <a class="asset-link" href="implementation.html">Implementation guide</a>
+            <a class="asset-link" href="assets/paper/erp-hybrid-model-paper.pdf">Paper PDF</a>
+          </div>
+        </article>
+        <article class="page-panel reveal">
+          <h3>Citation reminder</h3>
+          <p>Use the citation files in the repository root and `citations/` directory when referencing the paper or its supporting repository artifact.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <button class="btn btn-primary back-to-top" id="backToTop" type="button">Top</button>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-shell">
+        <p>Poster-style overview of the AI + Cloud ERP paper.</p>
+        <div class="footer-links">
+          <a href="index.html">Portal</a>
+          <a href="report.html">Report</a>
+          <a href="implementation.html">Implementation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
