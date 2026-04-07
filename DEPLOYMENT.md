@@ -16,9 +16,18 @@ This regenerates:
 - `data/research_data.json`
 - `docs/assets/data/research_data.json`
 - visualization SVGs in `docs/assets/images/`
-- curated paper copies in `paper/` and `docs/assets/paper/`
+- curated repository paper copies in `paper/`
+- protected website archives in `docs/assets/papers/` when `MANUSCRIPT_ARCHIVE_PASSWORD` is set
 
 `mutool` is used when available to rasterize the PDF diagrams for the website.
+
+Optional protected-archive refresh:
+
+```bash
+MANUSCRIPT_ARCHIVE_PASSWORD='your-password-here' bash scripts/refresh_assets.sh
+```
+
+Without that environment variable, the refresh step leaves any existing encrypted manuscript archives unchanged.
 
 ## Publish with GitHub Pages
 

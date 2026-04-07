@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -35,9 +36,11 @@ DATA_DIR = ROOT / "data"
 DOCS_DATA_DIR = ROOT / "docs" / "assets" / "data"
 DOCS_IMAGE_DIR = ROOT / "docs" / "assets" / "images"
 DOCS_PAPER_DIR = ROOT / "docs" / "assets" / "paper"
+DOCS_PROTECTED_PAPER_DIR = ROOT / "docs" / "assets" / "papers"
 PAPER_DIR = ROOT / "paper"
 PAPER_SOURCE_DIR = PAPER_DIR / "source"
 PAPER_SOURCE_FIG_DIR = PAPER_SOURCE_DIR / "Fig"
+ARCHIVE_PASSWORD_ENV = "MANUSCRIPT_ARCHIVE_PASSWORD"
 
 WARM_BG = "#f4efe5"
 PANEL = "#ffffff"
@@ -592,6 +595,7 @@ def ensure_dirs() -> None:
         DOCS_DATA_DIR,
         DOCS_IMAGE_DIR,
         DOCS_PAPER_DIR,
+        DOCS_PROTECTED_PAPER_DIR,
         PAPER_DIR,
         PAPER_SOURCE_DIR,
         PAPER_SOURCE_FIG_DIR,
@@ -619,6 +623,38 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, object]]) 
 def copy_file(src: Path, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dst)
+
+
+def remove_docs_plaintext_paper() -> None:
+    paper_copy = DOCS_PAPER_DIR / "erp-hybrid-model-paper.pdf"
+    if paper_copy.exists():
+        paper_copy.unlink()
+
+
+def build_encrypted_archives() -> None:
+    password = os.environ.get(ARCHIVE_PASSWORD_ENV, "").strip()
+    if not password:
+        return
+
+    zip_bin = shutil.which("zip")
+    if not zip_bin:
+        raise RuntimeError(f"`zip` is required when {ARCHIVE_PASSWORD_ENV} is set")
+
+    pdf_archive = DOCS_PROTECTED_PAPER_DIR / "AI-Cloud-ERP-Accepted-Manuscript-Encrypted.zip"
+    source_archive = DOCS_PROTECTED_PAPER_DIR / "AI-Cloud-ERP-Accepted-Manuscript-LaTeX-Source-Encrypted.zip"
+    pdf_archive.unlink(missing_ok=True)
+    source_archive.unlink(missing_ok=True)
+
+    subprocess.run(
+        [zip_bin, "-j", "-q", "-P", password, str(pdf_archive), "erp-hybrid-model-paper.pdf"],
+        check=True,
+        cwd=PAPER_DIR,
+    )
+    subprocess.run(
+        [zip_bin, "-r", "-q", "-P", password, str(source_archive), "source"],
+        check=True,
+        cwd=PAPER_DIR,
+    )
 
 
 def format_num(value: float, digits: int = 1) -> str:
@@ -763,13 +799,14 @@ def archive_paper_assets() -> None:
         / "AI_and_Cloud_Computing_in_Business_Systems__A_Hybrid_Model_for_Enhancing_Enterprise_Resource_Planning.pdf",
         PAPER_DIR / "erp-hybrid-model-paper.pdf",
     )
-    copy_file(PAPER_DIR / "erp-hybrid-model-paper.pdf", DOCS_PAPER_DIR / "erp-hybrid-model-paper.pdf")
     copy_file(SOURCE_ROOT / "main.tex", PAPER_SOURCE_DIR / "main.tex")
     copy_file(SOURCE_ROOT / "Bibliography.bib", PAPER_SOURCE_DIR / "Bibliography.bib")
     copy_file(SOURCE_ROOT / "IEEEtran.cls", PAPER_SOURCE_DIR / "IEEEtran.cls")
     for figure in FIG_ROOT.glob("*"):
         if figure.is_file() and ":Zone.Identifier" not in figure.name:
             copy_file(figure, PAPER_SOURCE_FIG_DIR / figure.name)
+    remove_docs_plaintext_paper()
+    build_encrypted_archives()
 
 
 def maybe_convert_pdf(src: Path, dst: Path) -> None:

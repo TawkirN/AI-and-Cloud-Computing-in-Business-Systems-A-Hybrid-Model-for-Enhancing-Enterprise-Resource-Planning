@@ -12,23 +12,20 @@ This repository packages the published IEEE research artifact for:
 
 > **AI and Cloud Computing in Business Systems: A Hybrid Model for Enhancing Enterprise Resource Planning**
 
-The repo has been rebuilt around the actual paper bundle so it now includes:
+The repo now includes:
 
-- a polished GitHub Pages research portal in [`docs/`](./docs)
-- a graph-rich README with publication-aligned visuals
-- curated paper and source directories in [`paper/`](./paper)
-- machine-readable research data exports in [`data/`](./data)
+- a GitHub Pages research portal in [`docs/`](./docs)
+- a protected Accepted Manuscript section and secure download gate
+- machine-readable research data in [`data/`](./data)
 - citation metadata in [`CITATION.cff`](./CITATION.cff) and [`citations/`](./citations)
 - reproducible asset-generation scripts in [`scripts/`](./scripts)
 
 ## Live Research Portal
 
-- Main portal: [`docs/index.html`](./docs/index.html)
-- HTML report: [`docs/report.html`](./docs/report.html)
-- Implementation guide: [`docs/implementation.html`](./docs/implementation.html)
-- Poster view: [`docs/poster.html`](./docs/poster.html)
-- Expected GitHub Pages URL after enabling Pages:
-  `https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/`
+- Main portal: <https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/>
+- HTML report: <https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/report.html>
+- Implementation guide: <https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/implementation.html>
+- Poster view: <https://anis151993.github.io/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/poster.html>
 
 ## Research Snapshot
 
@@ -41,11 +38,39 @@ The repo has been rebuilt around the actual paper bundle so it now includes:
 | Precision / Recall / F1 | 89.5% / 90.8% / 90.1% |
 | Strongest baseline | Random Forest at 85.3% accuracy |
 | Highest attention module | Module_5 at 0.17 |
-| Cloud framing | Dynamic allocation, fault tolerance, and microservice-style ERP integration |
+| IEEE document | 11295090 |
 
 > Note:
 > Public-facing metadata in this repository follows the IEEE indexing record.
-> The archived LaTeX source bundle retains an older first-page header from an earlier template, so citation files are normalized to the official publication listing.
+> The archived LaTeX source bundle retains an older first-page conference header from an earlier template, so citation files and website metadata are normalized to the official publication listing.
+
+## Accepted Manuscript
+
+The website now includes an **Accepted Manuscript** section in the same style as the follow-up project and exposes the manuscript through encrypted archives:
+
+- `docs/assets/papers/AI-Cloud-ERP-Accepted-Manuscript-Encrypted.zip`
+- `docs/assets/papers/AI-Cloud-ERP-Accepted-Manuscript-LaTeX-Source-Encrypted.zip`
+
+The public portal keeps the figures, metrics, report, poster, and implementation guide openly readable while protecting the manuscript downloads behind the secure gate.
+
+## Document Protection Policy
+
+Public website distribution follows the same protected-access flow used in the follow-up project:
+
+1. Follow GitHub profile: <https://github.com/ANIS151993>
+2. Subscribe to the overview video/channel: <https://youtu.be/uNHUZU78gS4>
+3. Send password request to: `engr.aanis@gmail.com`
+4. Enter the password in the website gate before download
+
+## Lead Author and Profiles
+
+**Md Anisur Rahman Chowdhury** is now highlighted throughout the portal, footer, and profile sections.
+
+- LinkedIn: <https://linkedin.com/in/md-anisur-rahman-chowdhury-15862420a>
+- GitHub: <https://github.com/ANIS151993>
+- Google Scholar: <https://scholar.google.com/citations?user=NQyywPoAAAAJ>
+- Portfolio: <https://marcbd.site>
+- ResearchGate: <https://researchgate.net/profile/Md-Anisur-Rahman-Chowdhury>
 
 ## Visual Preview
 
@@ -67,44 +92,6 @@ The repo has been rebuilt around the actual paper bundle so it now includes:
     </td>
   </tr>
 </table>
-
-## Abstract Summary
-
-The paper addresses a central ERP modernization problem: traditional systems are operationally important but often struggle with flexibility, real-time intelligence, and scalable module-level decision support. The proposed solution combines deep learning and cloud computing by using a BiLSTM-Attention model to learn ERP module relationships while framing the model for cloud-native enterprise use cases such as risk-aware orchestration, dynamic allocation, and intelligent analytics.
-
-Experimentally, the proposed architecture outperforms logistic regression, random forest, support vector machine, and GRU baselines on the ERP dependency task. The attention mechanism also surfaces which ERP modules are most influential in prediction, improving interpretability for system managers and developers.
-
-## Key Contributions
-
-- Introduces a BiLSTM-Attention model for ERP module dependency prediction.
-- Connects AI inference with cloud-aware ERP service design rather than treating prediction in isolation.
-- Preserves module-level interpretability through attention scores.
-- Repackages the research into a public-facing portal, report, implementation guide, poster page, and reproducible visualization assets.
-
-## Results At A Glance
-
-```mermaid
-xychart-beta
-    title "Accuracy Comparison (%)"
-    x-axis [LR, RF, SVM, GRU, BiLSTM-Attention]
-    y-axis "Accuracy" 78 --> 92
-    bar [82.7, 85.3, 79.4, 83.2, 91.2]
-```
-
-```mermaid
-pie showData
-    title Attention Share by ERP Module
-    "Module_1" : 0.07
-    "Module_2" : 0.09
-    "Module_3" : 0.05
-    "Module_4" : 0.13
-    "Module_5" : 0.17
-    "Module_6" : 0.11
-    "Module_7" : 0.04
-    "Module_8" : 0.12
-    "Module_9" : 0.10
-    "Module_10" : 0.12
-```
 
 ## Visualization Gallery
 
@@ -166,9 +153,12 @@ pie showData
 |   |-- script.js
 |   |-- styles.css
 |   `-- assets/
+|       |-- data/
+|       |-- images/
+|       `-- papers/                # encrypted manuscript archives for the public site
 |-- paper/
 |   |-- erp-hybrid-model-paper.pdf
-|   `-- source/
+|   `-- source/                    # repository working directory for source refresh
 |-- scripts/
 |   |-- check-js.sh
 |   |-- generate_visualizations.py
@@ -176,20 +166,7 @@ pie showData
 `-- AI_and_Cloud_Computing_in_Business_Systems__A_Hybrid_Model_for_Enhancing_Enterprise_Resource_Planning/
 ```
 
-## Data Fidelity
-
-The repository explicitly separates:
-
-- **Exact paper exports**
-  - baseline performance metrics
-  - attention scores
-  - hyperparameters
-- **Reconstructed support data**
-  - epoch-level training accuracy and loss traces used for the interactive portal
-
-The reconstructed curves are derived from the published figures because the local source bundle does not include raw per-epoch logs.
-
-## How To Refresh The Public Artifact
+## Refresh The Public Artifact
 
 Run:
 
@@ -203,7 +180,13 @@ Optional JavaScript syntax check:
 bash scripts/check-js.sh
 ```
 
-GitHub Pages deployment instructions are documented in [`DEPLOYMENT.md`](./DEPLOYMENT.md).
+Optional archive regeneration for the protected website downloads:
+
+```bash
+MANUSCRIPT_ARCHIVE_PASSWORD='your-password-here' bash scripts/refresh_assets.sh
+```
+
+If the environment variable is omitted, the research data and image assets are refreshed but the existing encrypted manuscript archives are left untouched.
 
 ## Citation
 
@@ -219,9 +202,6 @@ GitHub Pages deployment instructions are documented in [`DEPLOYMENT.md`](./DEPLO
 }
 ```
 
-## Author and Research Links
+## Copyright
 
-- IEEE record: <https://ieeexplore.ieee.org/abstract/document/11295090>
-- Google Scholar entry: <https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQyywPoAAAAJ&citation_for_view=NQyywPoAAAAJ:iH-uZ7U-co4C>
-- GitHub profile: <https://github.com/ANIS151993>
-- Research overview video: <https://youtu.be/uNHUZU78gS4>
+Copyright © 2026 Md Anisur Rahman Chowdhury. All rights reserved.

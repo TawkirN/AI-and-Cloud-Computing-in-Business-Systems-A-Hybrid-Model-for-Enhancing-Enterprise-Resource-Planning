@@ -47,6 +47,7 @@
             cloud ERP integration ideas should be interpreted without overstating them as completed deployment code.
           </p>
           <div class="action-row">
+            <button class="btn btn-primary" type="button" data-open-gate>Accepted manuscript</button>
             <a class="btn btn-primary" href="https://github.com/ANIS151993/AI-and-Cloud-Computing-in-Business-Systems-A-Hybrid-Model-for-Enhancing-Enterprise-Resource-Planning/blob/main/DEPLOYMENT.md" target="_blank" rel="noreferrer">Deployment notes</a>
             <a class="btn btn-secondary" href="index.html">Main portal</a>
             <a class="btn btn-secondary" href="report.html">HTML report</a>
@@ -55,7 +56,7 @@
         <aside class="hero-panel reveal">
           <div class="panel-section">
             <div class="panel-kicker">Directly included</div>
-            <p>Paper PDF, LaTeX source, bibliography, original figures, exact reported metrics, exact attention scores, and generated SVG visualizations.</p>
+            <p>Encrypted accepted-manuscript archives for public access, citation metadata, original figures, exact reported metrics, exact attention scores, and generated SVG visualizations.</p>
           </div>
           <div class="panel-section">
             <div class="panel-kicker">Reconstructed only</div>
@@ -77,9 +78,9 @@
           <article class="page-panel reveal">
             <h3>Curated paper structure</h3>
             <ul class="feature-list">
-              <li><code>paper/erp-hybrid-model-paper.pdf</code> contains the downloadable paper copy.</li>
-              <li><code>paper/source/</code> mirrors the original LaTeX manuscript bundle.</li>
-              <li><code>citations/</code> contains BibTeX and citation metadata.</li>
+              <li><code>docs/assets/papers/AI-Cloud-ERP-Accepted-Manuscript-Encrypted.zip</code> is the protected PDF download.</li>
+              <li><code>docs/assets/papers/AI-Cloud-ERP-Accepted-Manuscript-LaTeX-Source-Encrypted.zip</code> is the protected LaTeX-source download.</li>
+              <li><code>paper/</code> remains the repository working directory used to curate and refresh source assets.</li>
             </ul>
           </article>
           <article class="page-panel reveal">
@@ -87,7 +88,7 @@
             <ul class="feature-list">
               <li><code>docs/index.html</code> is the main research portal.</li>
               <li><code>docs/report.html</code>, <code>docs/poster.html</code>, and <code>docs/implementation.html</code> provide alternate views.</li>
-              <li><code>docs/assets/</code> contains published site images, charts, data, and the paper PDF.</li>
+              <li><code>docs/assets/</code> contains published site images, charts, data, and the encrypted manuscript archives.</li>
             </ul>
           </article>
           <article class="page-panel reveal">
@@ -230,12 +231,88 @@
         <p>Implementation guide for the AI + Cloud ERP repository artifact.</p>
         <div class="footer-links">
           <a href="index.html">Portal</a>
+          <a href="index.html#paper">Accepted Manuscript</a>
+          <a href="index.html#profiles">Profiles</a>
           <a href="report.html">Report</a>
           <a href="poster.html">Poster</a>
-          <a href="assets/paper/erp-hybrid-model-paper.pdf">Paper PDF</a>
         </div>
+      </div>
+      <div class="copyright-bar">
+        © 2026 Md Anisur Rahman Chowdhury. All Rights Reserved.
       </div>
     </div>
   </footer>
+
+  <div class="gate-overlay is-hidden" id="download-gate">
+    <div class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-head">
+        <div>
+          <h3 id="gate-title">Secure download gate</h3>
+          <p>Complete the document-protection steps, then unlock the encrypted accepted-manuscript archives.</p>
+        </div>
+        <button class="gate-close" type="button" aria-label="Close download gate" data-close-gate>&times;</button>
+      </div>
+
+      <div class="gate-steps">
+        <section class="download-step" data-gate-step="1">
+          <span class="step-badge">Step 1</span>
+          <h4>Follow the public channels</h4>
+          <p>Open the GitHub profile and the YouTube overview or channel first, then confirm both checks below.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark btn-block" href="https://github.com/ANIS151993" target="_blank" rel="noreferrer">Open GitHub profile</a>
+            <a class="btn btn-dark btn-block" href="https://youtu.be/uNHUZU78gS4" target="_blank" rel="noreferrer">Open YouTube overview</a>
+          </div>
+          <label class="gate-check"><input id="gate-github" type="checkbox"> I followed the GitHub profile.</label>
+          <label class="gate-check"><input id="gate-youtube" type="checkbox"> I subscribed to the YouTube channel.</label>
+          <div class="gate-actions">
+            <button class="btn btn-primary btn-block" id="gate-next-1" type="button" onclick="continueGate(2)">Continue</button>
+          </div>
+        </section>
+
+        <section class="download-step is-hidden" data-gate-step="2">
+          <span class="step-badge">Step 2</span>
+          <h4>Request the password</h4>
+          <p>Send a short email to request the archive password and describe your purpose of access.</p>
+          <a class="btn btn-dark btn-block" href="mailto:engr.aanis@gmail.com?subject=Password%20request%20for%20ERP%20accepted%20manuscript%20download">Email the author</a>
+          <div class="email-template">Subject: Password request for ERP accepted manuscript download
+
+Hello Md Anisur Rahman Chowdhury,
+I followed the GitHub profile, subscribed to the YouTube channel, and would like the password for the encrypted ERP accepted manuscript package.
+Name:
+Institution:
+Purpose of use:</div>
+          <button class="copy-btn" type="button" onclick="copyEmailTemplate(this)">Copy email template</button>
+          <label class="gate-check"><input id="gate-request" type="checkbox"> I sent the password request email.</label>
+          <div class="gate-actions">
+            <button class="btn btn-secondary btn-block" type="button" onclick="goToGateStep(1)">Back</button>
+            <button class="btn btn-primary btn-block" id="gate-next-2" type="button" onclick="continueGate(3)">Continue</button>
+          </div>
+        </section>
+
+        <section class="download-step is-hidden" data-gate-step="3">
+          <span class="step-badge">Step 3</span>
+          <h4>Enter the password</h4>
+          <p>The downloads stay encrypted after download. Enter the password here after the author shares it with you.</p>
+          <input class="gate-input" id="gate-password" type="password" placeholder="Enter the archive password">
+          <p class="gate-error is-hidden" id="gate-error">The password is incorrect. Request the correct password from the author and try again.</p>
+          <div class="gate-actions">
+            <button class="btn btn-secondary btn-block" type="button" onclick="goToGateStep(2)">Back</button>
+            <button class="btn btn-primary btn-block" type="button" onclick="unlockDownloads()">Unlock downloads</button>
+          </div>
+        </section>
+
+        <section class="download-step is-hidden" data-gate-step="4">
+          <span class="step-badge">Unlocked</span>
+          <h4>Encrypted files ready</h4>
+          <p>Use the same password to extract the contents after download.</p>
+          <div class="download-links">
+            <a class="btn btn-primary btn-block" href="assets/papers/AI-Cloud-ERP-Accepted-Manuscript-Encrypted.zip">Download encrypted accepted manuscript PDF</a>
+            <a class="btn btn-primary btn-block" href="assets/papers/AI-Cloud-ERP-Accepted-Manuscript-LaTeX-Source-Encrypted.zip">Download encrypted accepted manuscript LaTeX source</a>
+            <a class="btn btn-dark btn-block" href="index.html#paper">Open Accepted Manuscript section</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

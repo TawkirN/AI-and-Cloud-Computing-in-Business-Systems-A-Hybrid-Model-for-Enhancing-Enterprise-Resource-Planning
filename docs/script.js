@@ -1,3 +1,17 @@
+const PASS_HASH = "5b484d8b2799daf74779ce686501847d4a08b5e917c1e8395e1da7f7e73bce0d";
+const EMAIL_TEMPLATE = [
+  "Subject: Password request for ERP accepted manuscript download",
+  "",
+  "Hello Md Anisur Rahman Chowdhury,",
+  "I followed the GitHub profile, subscribed to the YouTube channel, and would like the password for the encrypted ERP accepted manuscript package.",
+  "Name:",
+  "Institution:",
+  "Purpose of use:",
+  "",
+  "Regards,",
+  "",
+].join("\n");
+
 const DATA_URL = "assets/data/research_data.json";
 
 const ARCH_STEPS = {
@@ -65,6 +79,107 @@ function byId(id) {
 
 function queryAll(selector) {
   return Array.from(document.querySelectorAll(selector));
+}
+
+async function sha256(value) {
+  const data = new TextEncoder().encode(value);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function openGate() {
+  const overlay = byId("download-gate");
+  if (!overlay) return;
+  overlay.classList.remove("is-hidden");
+  document.body.classList.add("gate-locked");
+  goToGateStep(1);
+  syncGateButtons();
+}
+
+function closeGate() {
+  const overlay = byId("download-gate");
+  if (!overlay) return;
+  overlay.classList.add("is-hidden");
+  document.body.classList.remove("gate-locked");
+}
+
+function goToGateStep(step) {
+  queryAll("[data-gate-step]").forEach((node) => {
+    node.classList.add("is-hidden");
+  });
+  const active = document.querySelector(`[data-gate-step="${step}"]`);
+  if (active) {
+    active.classList.remove("is-hidden");
+  }
+  const error = byId("gate-error");
+  if (error) {
+    error.classList.add("is-hidden");
+  }
+}
+
+function gateStepOneReady() {
+  const git = byId("gate-github");
+  const yt = byId("gate-youtube");
+  return Boolean(git && git.checked && yt && yt.checked);
+}
+
+function gateStepTwoReady() {
+  const req = byId("gate-request");
+  return Boolean(req && req.checked);
+}
+
+function continueGate(step) {
+  if (step === 2 && !gateStepOneReady()) return;
+  if (step === 3 && !gateStepTwoReady()) return;
+  goToGateStep(step);
+}
+
+async function unlockDownloads() {
+  const input = byId("gate-password");
+  const error = byId("gate-error");
+  if (!input) return;
+  const hash = await sha256(input.value.trim());
+  if (hash === PASS_HASH) {
+    goToGateStep(4);
+    input.value = "";
+    return;
+  }
+  if (error) {
+    error.classList.remove("is-hidden");
+  }
+  input.value = "";
+}
+
+function syncGateButtons() {
+  const step1 = byId("gate-next-1");
+  const step2 = byId("gate-next-2");
+  if (step1) {
+    step1.disabled = !gateStepOneReady();
+  }
+  if (step2) {
+    step2.disabled = !gateStepTwoReady();
+  }
+}
+
+async function copyEmailTemplate(button) {
+  const scopedTemplate = button?.previousElementSibling?.classList?.contains("email-template")
+    ? button.previousElementSibling.textContent
+    : "";
+  const templateToCopy = (scopedTemplate || EMAIL_TEMPLATE).trimEnd();
+
+  try {
+    await navigator.clipboard.writeText(templateToCopy);
+    if (!button) return;
+    const previous = button.textContent;
+    button.textContent = "Copied";
+    setTimeout(() => {
+      button.textContent = previous;
+    }, 1500);
+  } catch {
+    window.prompt("Copy the email template:", templateToCopy);
+  }
 }
 
 function toggleNav() {
@@ -565,15 +680,49 @@ function initShell() {
   const navToggle = byId("navToggle");
   if (navToggle) navToggle.addEventListener("click", toggleNav);
   queryAll(".nav-links a").forEach((link) => link.addEventListener("click", closeNav));
+  queryAll("[data-open-gate]").forEach((button) => button.addEventListener("click", openGate));
+  queryAll("[data-close-gate]").forEach((button) => button.addEventListener("click", closeGate));
+  ["gate-github", "gate-youtube", "gate-request"].forEach((id) => {
+    const input = byId(id);
+    if (input) {
+      input.addEventListener("change", syncGateButtons);
+    }
+  });
+
+  const gatePassword = byId("gate-password");
+  if (gatePassword) {
+    gatePassword.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        unlockDownloads();
+      }
+    });
+  }
+
+  const gateOverlay = byId("download-gate");
+  if (gateOverlay) {
+    gateOverlay.addEventListener("click", (event) => {
+      if (event.target === gateOverlay) {
+        closeGate();
+      }
+    });
+  }
+
   updateScrollProgress();
   updateCompactNav();
   updateBackToTop();
   initScrollSpy();
   initReveal();
   initCounters();
+  syncGateButtons();
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   window.addEventListener("scroll", updateCompactNav, { passive: true });
   window.addEventListener("scroll", updateBackToTop, { passive: true });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeGate();
+    }
+  });
 
   const backToTop = byId("backToTop");
   if (backToTop) {
